@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseFolio — Криптопортфель и курсы валют</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-[#090d16]/90 backdrop-blur border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 text-slate-950 font-extrabold text-sm flex items-center justify-center">PF</span>
+        <div>
+          <span class="block font-extrabold text-sm tracking-wide text-white leading-none">PulseFolio</span>
+          <span class="block text-[11px] text-slate-400">Crypto &amp; FX Terminal</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <span id="api-status-badge"></span>
+
+        <div id="fiat-switcher" class="inline-flex items-center bg-white/5 border border-white/10 rounded-xl p-0.5">
+          <button type="button" data-fiat="USD">USD</button>
+          <button type="button" data-fiat="EUR">EUR</button>
+          <button type="button" data-fiat="RUB">RUB</button>
+        </div>
+
+        <button id="refresh-api-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 transition-colors">
+          Обновить
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-7 space-y-6">
+
+    <!-- Top Row: Main Price Chart + Converter -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- Price Chart -->
+      <section class="lg:col-span-8 glass-panel rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h1 id="chart-coin-title" class="text-lg sm:text-xl font-extrabold text-white">Bitcoin (BTC)</h1>
+              <span id="chart-coin-change"></span>
+            </div>
+            <div id="chart-coin-price" class="text-2xl sm:text-3xl font-extrabold text-white mt-1 tabular-nums">$0</div>
+          </div>
+
+          <div id="chart-range-tabs" class="flex items-center gap-1.5 self-start sm:self-auto">
+            <button type="button" data-days="7">7Д</button>
+            <button type="button" data-days="30">30Д</button>
+            <button type="button" data-days="90">90Д</button>
+            <button type="button" data-days="365">1Г</button>
+          </div>
+        </div>
+
+        <div class="relative h-72 w-full">
+          <canvas id="price-chart"></canvas>
+        </div>
+      </section>
+
+      <!-- Instant Converter -->
+      <section class="lg:col-span-4 glass-panel rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-4">
+          <div>
+            <h2 class="text-base font-bold text-white">Конвертер валют</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Мгновенный расчёт по текущему курсу</p>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label for="conv-amount" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Сумма</label>
+              <input id="conv-amount" type="number" step="any" min="0" value="1" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm font-bold text-white focus:outline-none focus:border-cyan-400 tabular-nums" />
+            </div>
+
+            <div>
+              <label for="conv-from" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Из</label>
+              <select id="conv-from" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f172a] border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400"></select>
+            </div>
+
+            <div class="flex justify-center">
+              <button id="conv-swap-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-cyan-300 transition-colors">
+                ⇅ Поменять местами
+              </button>
+            </div>
+
+            <div>
+              <label for="conv-to" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">В</label>
+              <select id="conv-to" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f172a] border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/25 p-4 space-y-1">
+          <div class="text-[11px] text-cyan-300 uppercase tracking-wider font-semibold">Результат</div>
+          <div id="conv-result" class="text-2xl font-extrabold text-white tabular-nums">0</div>
+          <div id="conv-rate-hint" class="text-xs text-slate-400 tabular-nums"></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Bottom Row: Portfolio + Market Table -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Portfolio -->
+      <section class="lg:col-span-5 glass-panel rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Мой криптопортфель</span>
+            <div id="portfolio-total" class="text-2xl sm:text-3xl font-extrabold text-white mt-1 tabular-nums">$0</div>
+            <div id="portfolio-24h"></div>
+          </div>
+          <div class="relative w-20 h-20 shrink-0">
+            <canvas id="alloc-chart"></canvas>
+          </div>
+        </div>
+
+        <div id="holdings-list" class="max-h-56 overflow-y-auto pr-1"></div>
+
+        <form id="add-holding-form" class="pt-3 border-t border-white/10 space-y-2.5">
+          <div class="text-xs font-semibold text-slate-300">Добавить или обновить баланс актива</div>
+          <div class="flex gap-2">
+            <select id="add-holding-coin" class="flex-1 px-3 py-2 rounded-xl bg-[#0f172a] border border-white/10 text-xs text-white focus:outline-none focus:border-cyan-400"></select>
+            <input id="add-holding-amount" type="number" step="any" min="0.0001" placeholder="Кол-во" class="w-24 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:outline-none focus:border-cyan-400 tabular-nums" required />
+            <button type="submit" class="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition-colors">
+              +
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Market Table -->
+      <section class="lg:col-span-7 glass-panel rounded-2xl overflow-hidden">
+        <div class="p-5 border-b border-white/10 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-white">Рынок криптовалют</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Нажмите на строку, чтобы открыть график монеты</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 border-b border-white/10 bg-white/[0.02]">
+                <th class="py-3 px-4">Актив</th>
+                <th class="py-3 px-4 text-right">Цена</th>
+                <th class="py-3 px-4 text-right">24ч</th>
+                <th class="py-3 px-4 text-right hidden sm:table-cell">Капитализация</th>
+              </tr>
+            </thead>
+            <tbody id="market-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

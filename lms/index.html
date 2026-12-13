@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillFlow — Платформа онлайн-курсов</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button id="nav-home" type="button" class="flex items-center gap-2.5 text-left">
+        <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center">SF</span>
+        <span>
+          <span class="block font-extrabold text-base tracking-tight leading-none">SkillFlow</span>
+          <span class="block text-[11px] text-slate-500 font-medium">Мини-LMS платформа</span>
+        </span>
+      </button>
+
+      <div id="header-stats" class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full">
+        Уроков: 0/0
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+
+    <!-- Catalog View -->
+    <section id="catalog-view" class="space-y-6">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">Каталог курсов</h1>
+        <p class="text-sm text-slate-500 mt-1">Смотрите видеоуроки, отслеживайте прогресс прохождения и сдавайте тесты.</p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div id="lms-categories" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <input id="lms-search" type="text" placeholder="Поиск по курсам..." class="sm:w-72 px-4 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+      </div>
+
+      <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Lesson & Quiz View -->
+    <section id="lesson-view" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <button id="back-catalog-btn" type="button" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">
+            ← Все курсы
+          </button>
+          <h1 id="course-breadcrumb-title" class="text-xl sm:text-2xl font-bold text-slate-900"></h1>
+        </div>
+
+        <div class="w-full sm:w-64 bg-white border border-slate-200 rounded-xl p-3">
+          <div class="flex justify-between text-xs mb-1.5">
+            <span class="text-slate-500">Прогресс курса</span>
+            <span id="course-progress-text" class="font-bold text-slate-900">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+            <div id="course-progress-bar" class="progress-fill h-full rounded-full bg-indigo-600" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="tab-lesson-btn" type="button">Видеоурок</button>
+        <button id="tab-quiz-btn" type="button">Тестирование</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Main Column -->
+        <div class="lg:col-span-8 space-y-5">
+          <div id="lesson-panel" class="space-y-5">
+            <!-- Interactive Video Player -->
+            <div class="bg-slate-950 rounded-2xl overflow-hidden shadow-lg border border-slate-800">
+              <div class="aspect-video relative flex flex-col justify-between p-5 sm:p-8 bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 text-white">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2 text-xs text-slate-300">
+                    <span id="player-status-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                    <span id="player-lesson-title" class="font-medium truncate">Урок</span>
+                  </div>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-white/10 text-slate-300">HD 1080p</span>
+                </div>
+
+                <div class="my-auto text-center max-w-xl mx-auto space-y-3">
+                  <div class="inline-block px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-medium">
+                    Слайд урока
+                  </div>
+                  <p id="player-slide-text" class="text-lg sm:text-2xl font-bold leading-snug"></p>
+                </div>
+
+                <div id="player-caption-box" class="bg-black/60 backdrop-blur-xs rounded-xl px-4 py-2.5 text-xs sm:text-sm text-slate-200 text-center"></div>
+              </div>
+
+              <!-- Player Controls -->
+              <div class="bg-slate-900 px-4 py-3 space-y-2.5 border-t border-slate-800">
+                <div id="player-timeline" class="w-full h-2 rounded-full bg-slate-700 cursor-pointer overflow-hidden">
+                  <div id="player-progress-bar" class="h-full bg-indigo-500" style="width: 0%;"></div>
+                </div>
+                <div class="flex items-center justify-between gap-3 text-xs text-slate-300">
+                  <div class="flex items-center gap-3">
+                    <button id="player-play-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold">
+                      Смотреть
+                    </button>
+                    <span id="player-time" class="font-mono">00:00 / 00:00</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button id="player-speed-btn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 font-medium">1x</button>
+                    <button id="player-caption-btn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 font-medium">Субтитры: Вкл</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lesson Details -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <h2 id="lesson-heading" class="text-lg font-bold text-slate-900"></h2>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button id="toggle-complete-btn" type="button"></button>
+                  <button id="next-lesson-btn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                    Следующий →
+                  </button>
+                </div>
+              </div>
+              <p id="lesson-summary" class="text-sm text-slate-600 leading-relaxed"></p>
+              <div class="rounded-xl bg-indigo-50/70 border border-indigo-100 p-4">
+                <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-1">Конспект урока</div>
+                <p id="lesson-notes" class="text-sm text-slate-700"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quiz Panel -->
+          <div id="quiz-panel" class="hidden"></div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <h3 class="font-bold text-sm text-slate-900 px-1">Программа курса</h3>
+          <div id="lessons-sidebar" class="space-y-2"></div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

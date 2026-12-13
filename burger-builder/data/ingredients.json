@@ -1,0 +1,266 @@
+{
+  "buns": [
+    {
+      "id": "bun-brioche",
+      "name": "Булочка бриошь",
+      "price": 90,
+      "kcal": 210,
+      "protein": 6,
+      "fat": 6,
+      "carbs": 33,
+      "topColor": "#d97706",
+      "bottomColor": "#b45309",
+      "seeds": false
+    },
+    {
+      "id": "bun-sesame",
+      "name": "Классика с кунжутом",
+      "price": 70,
+      "kcal": 190,
+      "protein": 6,
+      "fat": 3,
+      "carbs": 35,
+      "seeds": true,
+      "topColor": "#f59e0b",
+      "bottomColor": "#d97706"
+    },
+    {
+      "id": "bun-black",
+      "name": "Чёрная угольная",
+      "price": 110,
+      "kcal": 195,
+      "protein": 6,
+      "fat": 4,
+      "carbs": 34,
+      "seeds": true,
+      "topColor": "#27272a",
+      "bottomColor": "#18181b"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "patty-beef",
+      "name": "Мраморная говядина (150 г)",
+      "category": "Котлеты",
+      "price": 240,
+      "kcal": 340,
+      "protein": 26,
+      "fat": 26,
+      "carbs": 0,
+      "maxQty": 3,
+      "visual": "patty-beef"
+    },
+    {
+      "id": "patty-chicken",
+      "name": "Хрустящее куриное филе",
+      "category": "Котлеты",
+      "price": 190,
+      "kcal": 260,
+      "protein": 24,
+      "fat": 12,
+      "carbs": 14,
+      "maxQty": 3,
+      "visual": "patty-chicken"
+    },
+    {
+      "id": "patty-veggie",
+      "name": "Котлета Beyond (растительная)",
+      "category": "Котлеты",
+      "price": 250,
+      "kcal": 230,
+      "protein": 18,
+      "fat": 14,
+      "carbs": 8,
+      "maxQty": 3,
+      "visual": "patty-veggie"
+    },
+    {
+      "id": "cheese-cheddar",
+      "name": "Сыр Чеддер",
+      "category": "Сыры",
+      "price": 75,
+      "kcal": 110,
+      "protein": 7,
+      "fat": 9,
+      "carbs": 1,
+      "maxQty": 3,
+      "visual": "cheese-cheddar"
+    },
+    {
+      "id": "cheese-dorblu",
+      "name": "Сыр Дорблю",
+      "category": "Сыры",
+      "price": 110,
+      "kcal": 120,
+      "protein": 7,
+      "fat": 10,
+      "carbs": 1,
+      "maxQty": 2,
+      "visual": "cheese-dorblu"
+    },
+    {
+      "id": "extra-bacon",
+      "name": "Хрустящий бекон",
+      "category": "Топпинги",
+      "price": 120,
+      "kcal": 150,
+      "protein": 9,
+      "fat": 13,
+      "carbs": 0,
+      "maxQty": 2,
+      "visual": "bacon"
+    },
+    {
+      "id": "extra-egg",
+      "name": "Яичница-глазунья",
+      "category": "Топпинги",
+      "price": 70,
+      "kcal": 95,
+      "protein": 7,
+      "fat": 7,
+      "carbs": 1,
+      "maxQty": 2,
+      "visual": "egg"
+    },
+    {
+      "id": "veg-tomato",
+      "name": "Спелые томаты",
+      "category": "Овощи",
+      "price": 45,
+      "kcal": 18,
+      "protein": 1,
+      "fat": 0,
+      "carbs": 4,
+      "maxQty": 2,
+      "visual": "tomato"
+    },
+    {
+      "id": "veg-lettuce",
+      "name": "Хрустящий айсберг",
+      "category": "Овощи",
+      "price": 40,
+      "kcal": 10,
+      "protein": 1,
+      "fat": 0,
+      "carbs": 2,
+      "maxQty": 2,
+      "visual": "lettuce"
+    },
+    {
+      "id": "veg-pickles",
+      "name": "Маринованные огурчики",
+      "category": "Овощи",
+      "price": 45,
+      "kcal": 12,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 3,
+      "maxQty": 2,
+      "visual": "pickles"
+    },
+    {
+      "id": "veg-jalapeno",
+      "name": "Острый халапеньо",
+      "category": "Овощи",
+      "price": 55,
+      "kcal": 14,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 3,
+      "maxQty": 2,
+      "visual": "jalapeno"
+    },
+    {
+      "id": "veg-onion",
+      "name": "Карамелизованный лук",
+      "category": "Овощи",
+      "price": 50,
+      "kcal": 45,
+      "protein": 1,
+      "fat": 2,
+      "carbs": 7,
+      "maxQty": 2,
+      "visual": "onion"
+    },
+    {
+      "id": "sauce-bbq",
+      "name": "Соус Smoky BBQ",
+      "category": "Соусы",
+      "price": 45,
+      "kcal": 65,
+      "protein": 0,
+      "fat": 1,
+      "carbs": 14,
+      "maxQty": 2,
+      "visual": "sauce-bbq"
+    },
+    {
+      "id": "sauce-truffle",
+      "name": "Трюфельный айоли",
+      "category": "Соусы",
+      "price": 85,
+      "kcal": 115,
+      "protein": 1,
+      "fat": 12,
+      "carbs": 2,
+      "maxQty": 2,
+      "visual": "sauce-truffle"
+    },
+    {
+      "id": "sauce-cheese",
+      "name": "Сырный соус",
+      "category": "Соусы",
+      "price": 55,
+      "kcal": 95,
+      "protein": 2,
+      "fat": 9,
+      "carbs": 2,
+      "maxQty": 2,
+      "visual": "sauce-cheese"
+    }
+  ],
+  "presets": [
+    {
+      "id": "classic",
+      "name": "Двойной Чизбургер",
+      "bunId": "bun-brioche",
+      "layers": [
+        "sauce-cheese",
+        "veg-lettuce",
+        "patty-beef",
+        "cheese-cheddar",
+        "patty-beef",
+        "cheese-cheddar",
+        "veg-pickles",
+        "veg-tomato"
+      ]
+    },
+    {
+      "id": "spicy",
+      "name": "Острый Мексиканский",
+      "bunId": "bun-black",
+      "layers": [
+        "sauce-bbq",
+        "veg-lettuce",
+        "patty-beef",
+        "cheese-cheddar",
+        "extra-bacon",
+        "veg-jalapeno",
+        "veg-onion"
+      ]
+    },
+    {
+      "id": "truffle",
+      "name": "Трюфельный Шеф",
+      "bunId": "bun-brioche",
+      "layers": [
+        "sauce-truffle",
+        "veg-lettuce",
+        "patty-beef",
+        "cheese-dorblu",
+        "veg-onion",
+        "extra-egg"
+      ]
+    }
+  ]
+}

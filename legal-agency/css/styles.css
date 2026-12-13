@@ -1,0 +1,47 @@
+:root {
+  --bg-obsidian: #0b111e;
+  --bg-ivory: #faf8f5;
+  --gold-accent: #c8a46b;
+  --gold-soft: #e6d2b0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-ivory);
+  color: #111827;
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.hero-grid-bg {
+  background-color: var(--bg-obsidian);
+  background-image:
+    radial-gradient(circle at 80% 15%, rgba(200, 164, 107, 0.14), transparent 42%),
+    radial-gradient(circle at 10% 80%, rgba(30, 58, 138, 0.18), transparent 45%);
+}
+
+.gold-border-glow {
+  border-color: rgba(200, 164, 107, 0.45);
+  box-shadow: 0 0 0 1px rgba(200, 164, 107, 0.2);
+}
+
+.case-card {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.case-card:hover {
+  transform: translateY(-3px);
+  border-color: #c8a46b;
+  box-shadow: 0 14px 30px -12px rgba(11, 17, 30, 0.12);
+}
+
+.quiz-option {
+  transition: all 0.16s ease;
+}
+
+.quiz-option:hover {
+  border-color: rgba(200, 164, 107, 0.7);
+  background-color: rgba(255, 255, 255, 0.06);
+}

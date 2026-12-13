@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ВЕКТОР ПРАВА — Юридическое агентство</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="antialiased">
+
+  <!-- Dark Editorial Header + Hero + Quiz -->
+  <div class="hero-grid-bg text-white border-b border-white/10">
+    <header class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4 border-b border-white/10">
+      <a href="#top" class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-lg border border-[#c8a46b]/60 text-[#e6d2b0] font-editorial text-xl font-bold flex items-center justify-center">В</span>
+        <div>
+          <span class="block font-semibold tracking-widest text-xs uppercase text-white">Вектор Права</span>
+          <span class="block text-[11px] text-slate-400">Адвокатское бюро</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs uppercase tracking-wider font-medium text-slate-300">
+        <a href="#quiz" class="hover:text-[#e6d2b0] transition-colors">Оценка дела</a>
+        <a href="#cases" class="hover:text-[#e6d2b0] transition-colors">Кейсы</a>
+        <a href="#reviews" class="hover:text-[#e6d2b0] transition-colors">Отзывы</a>
+      </nav>
+
+      <a href="#quiz" class="px-4 py-2 rounded-lg bg-[#c8a46b] hover:bg-[#b89257] text-[#0b111e] text-xs font-bold uppercase tracking-wider transition-colors">
+        Оценить ситуацию
+      </a>
+    </header>
+
+    <!-- Hero & Interactive Quiz -->
+    <section id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Editorial Left -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#c8a46b]/40 bg-[#c8a46b]/10 text-[#e6d2b0] text-xs font-medium">
+            Арбитраж • Недвижимость • Защита бизнеса
+          </div>
+          <h1 class="font-editorial text-4xl sm:text-5xl font-semibold leading-[1.08] tracking-tight text-white">
+            Защита интересов в сложных правовых спорах
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Ответьте на 4 вопроса квиза — система оценит перспективы дела, подскажет стратегию и ориентир по срокам до заключения договора.
+          </p>
+
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/10">
+            <div>
+              <div class="font-editorial text-3xl font-bold text-[#e6d2b0]">91%</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">выигранных дел</div>
+            </div>
+            <div>
+              <div class="font-editorial text-3xl font-bold text-[#e6d2b0]">12 лет</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">судебной практики</div>
+            </div>
+            <div>
+              <div class="font-editorial text-3xl font-bold text-[#e6d2b0]">1,4 млрд</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">взыскано в ₽</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Right -->
+        <div id="quiz" class="lg:col-span-7 scroll-mt-10">
+          <div id="quiz-container" class="rounded-2xl bg-[#11192b]/90 border gold-border-glow p-6 sm:p-8 shadow-2xl">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Light Ivory Editorial Sections -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-16">
+
+    <!-- Cases Section -->
+    <section id="cases" class="scroll-mt-10 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#9a7840]">Судебная практика</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-slate-900 mt-1">Избранные кейсы</h2>
+        </div>
+        <div id="case-categories" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="cases-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="scroll-mt-10 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stone-200">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#9a7840]">Репутация</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-slate-900 mt-1">Отзывы доверителей</h2>
+        </div>
+        <div class="flex items-center gap-3 bg-white border border-stone-200 rounded-xl px-4 py-2.5">
+          <span class="text-amber-500 text-base">★★★★★</span>
+          <div class="text-xs">
+            <span class="font-bold text-slate-900">4.9 / 5.0</span>
+            <span class="text-slate-500 block">по 142 закрытым делам</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+  </main>
+
+  <footer class="bg-[#0b111e] text-slate-400 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+      <div>
+        <span class="font-semibold text-white">Адвокатское бюро «Вектор Права»</span> • Москва, Пресненская наб., 12
+      </div>
+      <div>+7 (495) 780-22-10 • info@vektor-prava.ru</div>
+    </div>
+  </footer>
+
+  <!-- Case Detail Modal -->
+  <div id="case-modal" class="hidden fixed inset-0 z-50 bg-[#0b111e]/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#faf8f5] rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-stone-200 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div id="cm-meta" class="text-xs font-semibold uppercase tracking-wider text-slate-400"></div>
+          <div id="cm-outcome" class="inline-block mt-2 px-3 py-1 rounded-lg bg-[#0b111e] text-[#e6d2b0] text-sm font-bold"></div>
+        </div>
+        <button id="close-case-modal" type="button" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-stone-200 text-xl leading-none">×</button>
+      </div>
+
+      <h3 id="cm-title" class="font-editorial text-2xl sm:text-3xl font-semibold text-slate-900 leading-snug"></h3>
+
+      <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-[#9a7840] mb-1">Ситуация</div>
+          <p id="cm-summary"></p>
+        </div>
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-[#9a7840] mb-1">Стратегия защиты</div>
+          <p id="cm-strategy"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-white border border-stone-200">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">Итог</div>
+          <p id="cm-result" class="font-medium text-slate-900"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

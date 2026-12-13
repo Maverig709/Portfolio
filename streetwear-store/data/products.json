@@ -1,0 +1,136 @@
+[
+  {
+    "id": "snk-01",
+    "brand": "KINETIC",
+    "title": "Кроссовки Aero Runner 90",
+    "category": "Кроссовки",
+    "type": "sneaker-low",
+    "price": 12990,
+    "oldPrice": 15490,
+    "badge": "Хит",
+    "description": "Лёгкие повседневные кроссовки с дышащей сеткой и амортизирующей подошвой из EVA.",
+    "colors": [
+      { "name": "Графит", "hex": "#1e293b", "accent": "#14b8a6" },
+      { "name": "Молочный", "hex": "#e2e8f0", "accent": "#0f172a" },
+      { "name": "Олива", "hex": "#4d7c0f", "accent": "#bef264" }
+    ],
+    "sizes": ["39", "40", "41", "42", "43", "44"]
+  },
+  {
+    "id": "snk-02",
+    "brand": "URBAN LAB",
+    "title": "Высокие кеды Court High",
+    "category": "Кроссовки",
+    "type": "sneaker-high",
+    "price": 14490,
+    "oldPrice": null,
+    "badge": "Новинка",
+    "description": "Классический баскетбольный силуэт из плотной замши с усиленным мыском.",
+    "colors": [
+      { "name": "Чёрный", "hex": "#0f172a", "accent": "#f8fafc" },
+      { "name": "Бордо", "hex": "#881337", "accent": "#fda4af" },
+      { "name": "Кобальт", "hex": "#1d4ed8", "accent": "#93c5fd" }
+    ],
+    "sizes": ["38", "39", "40", "41", "42", "43", "45"]
+  },
+  {
+    "id": "snk-03",
+    "brand": "TRAILCORE",
+    "title": "Трейл-кроссовки Terra GTX",
+    "category": "Кроссовки",
+    "type": "sneaker-low",
+    "price": 16990,
+    "oldPrice": null,
+    "badge": "Waterproof",
+    "description": "Влагозащитная мембрана и цепкий протектор для города и пересечённой местности.",
+    "colors": [
+      { "name": "Песочный", "hex": "#b45309", "accent": "#fef3c7" },
+      { "name": "Тёмно-серый", "hex": "#334155", "accent": "#38bdf8" }
+    ],
+    "sizes": ["40", "41", "42", "43", "44"]
+  },
+  {
+    "id": "app-01",
+    "brand": "MONOGRAM",
+    "title": "Худи Heavyweight Boxy 480g",
+    "category": "Толстовки",
+    "type": "hoodie",
+    "price": 7990,
+    "oldPrice": 9490,
+    "badge": "-16%",
+    "description": "Свободный крой оверсайз, плотный хлопок футер 480 г/м² без начёса.",
+    "colors": [
+      { "name": "Угольный", "hex": "#18181b", "accent": "#a1a1aa" },
+      { "name": "Серый меланж", "hex": "#94a3b8", "accent": "#0f172a" },
+      { "name": "Изумруд", "hex": "#065f46", "accent": "#6ee7b7" }
+    ],
+    "sizes": ["S", "M", "L", "XL"]
+  },
+  {
+    "id": "app-02",
+    "brand": "URBAN LAB",
+    "title": "Зип-худи Washed Vintage",
+    "category": "Толстовки",
+    "type": "hoodie",
+    "price": 8490,
+    "oldPrice": null,
+    "badge": null,
+    "description": "Эффект варёного денима, двусторонняя металлическая молния и двойной капюшон.",
+    "colors": [
+      { "name": "Выбеленный чёрный", "hex": "#3f3f46", "accent": "#e4e4e7" },
+      { "name": "Шоколад", "hex": "#451a03", "accent": "#fdba74" }
+    ],
+    "sizes": ["S", "M", "L", "XL"]
+  },
+  {
+    "id": "app-03",
+    "brand": "NORTHLINE",
+    "title": "Анорак Tech Shell",
+    "category": "Верхняя одежда",
+    "type": "jacket",
+    "price": 13500,
+    "oldPrice": null,
+    "badge": "Новинка",
+    "description": "Ветрозащитная куртка из рипстопа с проклеенными швами и карманом-кенгуру.",
+    "colors": [
+      { "name": "Чёрный", "hex": "#0f172a", "accent": "#22d3ee" },
+      { "name": "Хаки", "hex": "#3f6212", "accent": "#d9f99d" },
+      { "name": "Сталь", "hex": "#475569", "accent": "#f1f5f9" }
+    ],
+    "sizes": ["S", "M", "L", "XL"]
+  },
+  {
+    "id": "app-04",
+    "brand": "MONOGRAM",
+    "title": "Брюки карго Relaxed Fit",
+    "category": "Брюки",
+    "type": "pants",
+    "price": 7490,
+    "oldPrice": 8990,
+    "badge": "-17%",
+    "description": "Плотный хлопковый твил, 6 функциональных карманов и утяжки по низу штанин.",
+    "colors": [
+      { "name": "Олива", "hex": "#365314", "accent": "#ecfccb" },
+      { "name": "Чёрный", "hex": "#171717", "accent": "#a3a3a3" },
+      { "name": "Бежевый", "hex": "#a8a29e", "accent": "#292524" }
+    ],
+    "sizes": ["S", "M", "L", "XL"]
+  },
+  {
+    "id": "acc-01",
+    "brand": "KINETIC",
+    "title": "Кепка 6-Panel Nylon",
+    "category": "Аксессуары",
+    "type": "cap",
+    "price": 2490,
+    "oldPrice": null,
+    "badge": null,
+    "description": "Лёгкая шестиклинка из быстросохнущего нейлона с регулируемым ремешком.",
+    "colors": [
+      { "name": "Чёрный", "hex": "#0f172a", "accent": "#38bdf8" },
+      { "name": "Терракот", "hex": "#9a3412", "accent": "#fed7aa" },
+      { "name": "Кремовый", "hex": "#d6d3d1", "accent": "#1c1917" }
+    ],
+    "sizes": ["One Size"]
+  }
+]

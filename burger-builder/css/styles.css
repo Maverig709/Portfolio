@@ -1,0 +1,33 @@
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #161210;
+  color: #f8fafc;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.stage-glow {
+  background: radial-gradient(circle at 50% 45%, rgba(249, 115, 22, 0.16), rgba(22, 18, 16, 0.4) 68%);
+}
+
+@keyframes dropLayer {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.burger-layer-enter {
+  animation: dropLayer 0.18s ease-out;
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRAFT BURGER LAB — Онлайн-конструктор бургеров</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-[#161210]/90 backdrop-blur border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-orange-500 text-white font-extrabold text-sm flex items-center justify-center">CB</span>
+        <div>
+          <span class="block font-extrabold text-sm tracking-wide uppercase text-white leading-none">Craft Burger Lab</span>
+          <span class="block text-[11px] text-stone-400">Конструктор бургеров</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span class="text-xs text-stone-300 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full inline-flex items-center gap-1.5">
+          На кухне:
+          <span id="orders-badge" class="hidden px-1.5 py-0.5 rounded-full bg-orange-500 text-white text-[11px] font-bold items-center justify-center">0</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left: Visual Burger Stage & Live Stats -->
+      <section class="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+        <div class="rounded-3xl border border-white/10 stage-glow p-6 flex flex-col justify-between min-h-[420px]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-orange-400">Ваш бургер</span>
+            <button id="clear-burger-btn" type="button" class="text-xs text-stone-400 hover:text-rose-400 transition-colors">
+              Очистить начинку
+            </button>
+          </div>
+
+          <div id="burger-visual-stack" class="my-auto py-4"></div>
+
+          <!-- Active Layers Tags -->
+          <div class="pt-3 border-t border-white/10">
+            <div class="text-[11px] text-stone-400 mb-2">Слои (нажмите, чтобы убрать):</div>
+            <div id="active-layers-list" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Real-Time Price & Nutrition Card -->
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-5 space-y-4">
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <div class="text-xs text-stone-400">Итоговая стоимость</div>
+              <div id="total-price" class="text-3xl font-extrabold text-white mt-0.5">0 ₽</div>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-stone-400">Калорийность</div>
+              <div id="total-kcal" class="text-xl font-bold text-orange-400 mt-0.5">0 ккал</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-3 border-t border-white/10 text-center">
+            <div class="rounded-xl bg-white/5 p-2">
+              <div class="text-[11px] text-stone-400">Белки</div>
+              <div id="macro-protein" class="text-xs font-bold text-white mt-0.5">0 г</div>
+            </div>
+            <div class="rounded-xl bg-white/5 p-2">
+              <div class="text-[11px] text-stone-400">Жиры</div>
+              <div id="macro-fat" class="text-xs font-bold text-white mt-0.5">0 г</div>
+            </div>
+            <div class="rounded-xl bg-white/5 p-2">
+              <div class="text-[11px] text-stone-400">Углеводы</div>
+              <div id="macro-carbs" class="text-xs font-bold text-white mt-0.5">0 г</div>
+            </div>
+          </div>
+
+          <button id="order-burger-btn" type="button" class="w-full py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm shadow-lg shadow-orange-500/20 transition-colors">
+            Заказать собранный бургер
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Builder Controls -->
+      <section class="lg:col-span-7 space-y-6">
+        <!-- Presets -->
+        <div class="space-y-2.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-stone-400">Быстрые рецепты от шефа</div>
+          <div id="presets-row" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <!-- Bun Selector -->
+        <div class="space-y-2.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-stone-400">1. Выберите булочку</div>
+          <div id="buns-row" class="flex flex-wrap gap-3"></div>
+        </div>
+
+        <!-- Ingredients Selector -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-stone-400">2. Добавьте ингредиенты</div>
+            <div id="ing-categories" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          </div>
+
+          <div id="ingredients-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="builder-toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-orange-500 text-white text-xs font-bold shadow-lg"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
